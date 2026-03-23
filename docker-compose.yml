@@ -1,0 +1,16 @@
+services:
+  web:
+    build: .
+    environment:
+      - PORT=4173
+      - DATA_DIR=/app/data
+      - ADMIN_USERNAME=${ADMIN_USERNAME:-admin}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-password}
+    ports:
+      - "4173:4173"
+    volumes:
+      - contest_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  contest_data:
